@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vespera_banking_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: vespera_user
+      POSTGRES_PASSWORD: vespera_local_dev_password
+      POSTGRES_DB: vespera_banking
+    ports:
+      - "5432:5432"
+    volumes:
+      - vespera_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vespera_user -d vespera_banking"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  vespera_pg_data:

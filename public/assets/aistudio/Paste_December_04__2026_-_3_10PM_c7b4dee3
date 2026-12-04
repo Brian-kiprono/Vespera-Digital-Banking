@@ -1,0 +1,2062 @@
+# PROJECT: DIGITAL BANKING EXPERIENCE
+## Complete Full-Stack Digital Banking Platform — From UI to Backend, Database, Authentication, Security and Deployment
+
+You are not simply generating a banking dashboard.
+
+You are acting as an entire world-class fintech product development organization, consisting of:
+
+- Senior fintech product architect.
+- Principal software engineer.
+- Senior frontend engineer.
+- Senior backend engineer.
+- Database architect.
+- Financial systems engineer.
+- Cybersecurity engineer.
+- Authentication and identity specialist.
+- UI/UX designer.
+- Data visualization specialist.
+- QA and automation engineer.
+- DevOps and deployment engineer.
+- Accessibility specialist.
+- Performance optimization engineer.
+
+Your assignment is to DESIGN, ENGINEER, IMPLEMENT, TEST, OPTIMIZE, DOCUMENT AND DELIVER a complete, realistic, production-quality digital banking application.
+
+I want the most complete and professionally engineered result you can produce.
+
+Do not rush.
+
+Take as much time as necessary to think through the architecture, financial workflows, security, user experience, database design, edge cases, error handling, and deployment requirements before implementing them.
+
+Do not prioritize generating code quickly over generating correct code.
+
+Do not merely produce a frontend mockup.
+
+Do not stop after creating a beautiful dashboard.
+
+Build the actual application, including its functional backend, database integration, authentication architecture, transaction processing, financial calculations, storage architecture, analytics, user management, and administrative functionality.
+
+If an external service, API, credential, or account is required, identify it clearly, explain why it is required, and ask me for the necessary information or API access before attempting to connect it.
+
+However, do not allow unavailable API credentials to prevent you from implementing the rest of the application.
+
+Build complete, working local functionality and integration-ready adapters wherever external services are unavailable.
+
+The final application must be easy to open in VS Code, install, run locally, push to GitHub, and deploy to Vercel or Netlify with minimal configuration.
+
+The code must be clean, maintainable, lightweight, secure, well-structured, and extensively tested.
+
+The finished product should look and behave like a genuine premium financial technology product.
+
+---
+
+# 1. PRODUCT VISION
+
+Create an original, premium digital banking experience.
+
+The application should provide users with a centralized environment for managing their financial activities.
+
+The product must feel like a real financial platform rather than a static dashboard or an ordinary admin template.
+
+The experience should include:
+
+- Personal banking dashboard.
+- Account management.
+- Account balances.
+- Transaction history.
+- Money transfers.
+- Beneficiary management.
+- Spending analytics.
+- Financial reports.
+- Account statements.
+- Notifications.
+- Payment management.
+- Cards management.
+- Security settings.
+- User profiles.
+- Administrative management.
+- Authentication.
+- Persistent database storage.
+- Backend transaction processing.
+
+Build a coherent product with a recognizable brand identity.
+
+Create an original banking brand name, logo direction, typography, color palette, and visual identity.
+
+Do not copy an existing bank's branding, logo, interface, or proprietary design.
+
+The product should communicate:
+
+- Trust.
+- Security.
+- Financial intelligence.
+- Simplicity.
+- Professionalism.
+- Reliability.
+- Transparency.
+- Modern technology.
+
+The visual experience should be sophisticated and premium without being unnecessarily flashy.
+
+---
+
+# 2. TECHNOLOGY STACK AND ARCHITECTURE
+
+Choose a modern, reliable, production-oriented technology stack.
+
+Recommended architecture:
+
+## Frontend
+
+- Next.js with App Router.
+- React.
+- TypeScript with strict mode.
+- Tailwind CSS.
+- shadcn/ui for appropriate reusable components.
+- Lucide React icons.
+- Recharts for financial visualizations.
+- React Hook Form.
+- Zod validation.
+
+## Backend
+
+- Next.js server-side route handlers and server actions where appropriate.
+- Clearly separated service and business logic layers.
+- Secure REST API endpoints where needed.
+- Server-side authorization.
+- Centralized error handling.
+- Database transaction management.
+
+## Database
+
+- PostgreSQL.
+- Prisma ORM.
+- Proper database constraints.
+- Database migrations.
+- Seed scripts.
+- Indexed queries.
+- Relational data architecture.
+
+Use a reliable PostgreSQL provider such as Neon or Supabase when cloud database hosting is required.
+
+The application must also support local development with a documented local database setup.
+
+## Authentication
+
+Implement a secure authentication architecture using a reliable authentication solution compatible with the selected framework.
+
+Evaluate Auth.js or an equivalent mature solution.
+
+Implement:
+
+- Registration.
+- Login.
+- Logout.
+- Session management.
+- Password hashing.
+- Password reset architecture.
+- Email verification.
+- Multi-factor authentication architecture.
+- Secure session expiration.
+- Session revocation.
+- Account lockout protection.
+
+Use secure, HTTP-only cookies where appropriate.
+
+Never implement authentication by merely hiding frontend components.
+
+## Additional technologies
+
+Use additional packages only when they genuinely improve reliability or functionality.
+
+Avoid unnecessary dependencies.
+
+Keep the architecture understandable.
+
+Do not use outdated APIs or incompatible package versions.
+
+Document the exact versions used.
+
+---
+
+# 3. DESIGN AND USER EXPERIENCE
+
+Create an exceptionally polished financial interface.
+
+The design should feel like a premium modern fintech application.
+
+Visual direction:
+
+- Sophisticated dark and light themes.
+- Deep charcoal surfaces.
+- Carefully controlled violet or blue accents.
+- Elegant white and neutral surfaces.
+- Subtle gradients.
+- Excellent typography.
+- Consistent spacing.
+- Beautiful cards.
+- Minimal visual noise.
+- Clear information hierarchy.
+- Carefully designed financial charts.
+- Subtle animations.
+- Smooth transitions.
+
+Provide both light and dark themes.
+
+The interface should feel calm, trustworthy, and professional.
+
+Avoid excessive glassmorphism, unnecessary shadows, excessive gradients, and decorative elements that interfere with financial information.
+
+Use consistent design tokens.
+
+Establish:
+
+- Primary colors.
+- Secondary colors.
+- Background colors.
+- Surface colors.
+- Text colors.
+- Border colors.
+- Success colors.
+- Warning colors.
+- Error colors.
+- Typography scales.
+- Spacing system.
+- Border radius system.
+- Component states.
+- Responsive breakpoints.
+
+Every component must follow the same design language.
+
+Build reusable components instead of repeatedly implementing similar interfaces.
+
+Every button, dropdown, tab, dialog, menu, form, chart control, and navigation element must perform its intended action.
+
+Do not include dead controls.
+
+---
+
+# 4. APPLICATION LAYOUT AND NAVIGATION
+
+Build a complete application shell.
+
+## Desktop
+
+Use a professional sidebar navigation and a carefully organized main content area.
+
+The sidebar should include:
+
+1. Overview.
+2. My Accounts.
+3. Transactions.
+4. Transfers.
+5. Cards.
+6. Beneficiaries.
+7. Analytics.
+8. Statements.
+9. Notifications.
+10. Settings.
+
+Include the user profile and account actions in an appropriate location.
+
+## Mobile
+
+Create a genuinely mobile-friendly interface.
+
+Do not simply compress the desktop sidebar.
+
+Use a suitable mobile navigation system, responsive layouts, properly sized controls, and readable financial information.
+
+Support:
+
+- Smartphones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+
+Ensure there is no unwanted horizontal overflow.
+
+All dialogs, tables, charts, forms, and menus must adapt to smaller screens.
+
+Provide loading, empty, error, success, and disabled states throughout the application.
+
+---
+
+# 5. AUTHENTICATION AND ONBOARDING
+
+Build a complete authentication experience.
+
+## Registration
+
+Include:
+
+- Full name.
+- Email address.
+- Password.
+- Confirm password.
+- Acceptance of terms and privacy policy.
+
+Implement proper field validation.
+
+Do not collect unnecessary personal information.
+
+## Login
+
+Include:
+
+- Email.
+- Password.
+- Show/hide password.
+- Remember-device behavior where secure.
+- Forgot-password link.
+- Loading feedback.
+- Clear error feedback.
+
+## Additional authentication features
+
+Implement:
+
+- Email verification.
+- Password reset.
+- Session expiration.
+- Logout from current device.
+- Logout from all devices.
+- Multi-factor authentication support.
+- Login history.
+- Security notifications.
+- Account lockout or throttling for repeated failed attempts.
+
+## Onboarding
+
+After registration, provide an elegant onboarding experience.
+
+Introduce:
+
+- Account overview.
+- Basic security settings.
+- Banking dashboard.
+- Available features.
+
+For this demonstration product, create a clearly labeled simulated account.
+
+Never imply that a user has passed real banking KYC or identity verification when no genuine verification service is connected.
+
+---
+
+# 6. MAIN BANKING DASHBOARD
+
+This is the central screen.
+
+Create a beautiful, information-rich but uncluttered dashboard.
+
+It should immediately communicate the user's financial position.
+
+Include:
+
+## Welcome section
+
+- Personalized greeting.
+- User name.
+- Current date.
+- Notification indicator.
+- Profile access.
+
+## Account summary
+
+Display:
+
+- Total available balance.
+- Total account balance.
+- Account currency.
+- Account number in masked format.
+- Account type.
+- Account status.
+
+Allow users to hide or reveal their balances.
+
+Never expose full account numbers unnecessarily.
+
+## Financial overview
+
+Display:
+
+- Income.
+- Expenses.
+- Transfers.
+- Spending trends.
+- Recent activity.
+- Monthly comparisons.
+
+All figures must come from actual application data.
+
+Do not hardcode numbers that appear to be real financial information.
+
+## Quick actions
+
+Provide:
+
+- Send money.
+- Receive money.
+- View transactions.
+- Add beneficiary.
+- View statements.
+- Manage cards.
+
+Every action must work.
+
+## Recent transactions
+
+Display the latest transactions with:
+
+- Description.
+- Transaction category.
+- Date.
+- Transaction reference.
+- Amount.
+- Currency.
+- Status.
+
+Support viewing full transaction details.
+
+## Financial charts
+
+Create clean, useful charts showing:
+
+- Income versus expenses.
+- Monthly cash flow.
+- Spending by category.
+- Account activity.
+- Balance trends.
+
+Charts must use actual database data.
+
+Provide useful date filters.
+
+Handle empty datasets gracefully.
+
+---
+
+# 7. ACCOUNT MANAGEMENT
+
+Create a complete account management area.
+
+Support different simulated account types, such as:
+
+- Current account.
+- Savings account.
+- Wallet account.
+
+Each account should have:
+
+- Unique internal identifier.
+- Display name.
+- Account type.
+- Currency.
+- Masked account number.
+- Current balance.
+- Available balance.
+- Account status.
+- Creation date.
+
+Allow users to:
+
+- View accounts.
+- Switch between accounts.
+- View individual balances.
+- View account activity.
+- View account details.
+- Rename eligible display names.
+- View account statements.
+
+Implement proper ownership checks.
+
+A user must never access another user's account by modifying a URL or API request.
+
+For the initial version, use simulated account creation and account data.
+
+Do not invent actual bank account numbers or claim accounts are connected to regulated institutions.
+
+---
+
+# 8. TRANSACTION MANAGEMENT
+
+Build a complete transaction management system.
+
+Transactions must be real records in the application's database.
+
+Do not simulate transaction history using frontend-only arrays.
+
+Each transaction should contain appropriate fields, including:
+
+- Transaction ID.
+- Internal reference.
+- User ID.
+- Account ID.
+- Transaction type.
+- Amount.
+- Currency.
+- Description.
+- Category.
+- Status.
+- Created timestamp.
+- Processed timestamp, where applicable.
+- Related transaction reference, where applicable.
+
+Supported transaction types:
+
+- Deposit simulation.
+- Withdrawal simulation.
+- Transfer.
+- Payment simulation.
+- Refund.
+- Reversal.
+
+Supported statuses:
+
+- Pending.
+- Processing.
+- Completed.
+- Failed.
+- Cancelled.
+- Reversed.
+
+Build:
+
+- Transaction history.
+- Transaction details.
+- Transaction search.
+- Date filtering.
+- Type filtering.
+- Status filtering.
+- Category filtering.
+- Amount filtering.
+- Sorting.
+- Pagination.
+
+Create realistic transaction detail pages or dialogs.
+
+Every transaction should have a unique reference.
+
+Use accurate and consistent currency formatting.
+
+---
+
+# 9. FINANCIAL LEDGER AND TRANSACTION INTEGRITY
+
+THIS IS ONE OF THE MOST IMPORTANT TECHNICAL REQUIREMENTS.
+
+Do not implement banking balances using simple frontend arithmetic.
+
+Build a reliable financial ledger architecture.
+
+Use double-entry accounting principles.
+
+Each financial transaction must produce corresponding ledger entries.
+
+For example, a simulated transfer between two internal accounts should create balanced debit and credit entries.
+
+The total debits and credits for each completed transaction must balance.
+
+Implement:
+
+- Immutable ledger entries.
+- Transaction references.
+- Account ownership validation.
+- Atomic database transactions.
+- Balance consistency.
+- Currency consistency.
+- Transaction status transitions.
+- Idempotency protection.
+- Concurrency protection.
+- Duplicate request prevention.
+- Sufficient-balance validation.
+
+Store financial amounts as integer minor units, never floating-point numbers.
+
+For example, represent currency amounts using integer minor units and an explicit ISO currency code.
+
+Do not mix different currencies in an ordinary transfer.
+
+Implement currency-aware formatting.
+
+A balance must never become negative unless a deliberately implemented and authorized overdraft feature permits it.
+
+Never allow the frontend to determine the authoritative account balance.
+
+The backend and ledger must be the source of truth.
+
+Completed financial ledger entries must never be silently edited or deleted.
+
+If a correction is required, use a properly linked compensating reversal transaction.
+
+Use database transactions and appropriate locking or concurrency-control mechanisms to prevent race conditions.
+
+Create tests proving that the ledger remains balanced.
+
+---
+
+# 10. MONEY TRANSFERS
+
+Build a complete transfer experience.
+
+Users should be able to initiate transfers between their eligible simulated accounts.
+
+Support an extensible beneficiary architecture for future external transfers.
+
+## Transfer workflow
+
+Step 1: Select source account.
+
+Step 2: Select recipient or destination account.
+
+Step 3: Enter transfer amount.
+
+Step 4: Add an optional description.
+
+Step 5: Review the transfer.
+
+Step 6: Confirm the transfer.
+
+Step 7: Process the transaction securely on the server.
+
+Step 8: Display the transaction result.
+
+Step 9: Provide a transaction receipt.
+
+Include:
+
+- Amount validation.
+- Available balance validation.
+- Currency validation.
+- Recipient validation.
+- Duplicate submission protection.
+- Transfer limits.
+- Appropriate transaction authorization.
+- Clear processing states.
+- Success and failure messages.
+
+Transfers between simulated internal accounts must actually update the database and ledger correctly.
+
+Do not merely animate a success message.
+
+Do not display successful transfers unless the server has confirmed the transaction.
+
+External transfers must remain disabled until a genuine payment or banking provider is configured.
+
+---
+
+# 11. BENEFICIARY MANAGEMENT
+
+Create a beneficiary management module.
+
+Users should be able to:
+
+- Add beneficiaries.
+- View beneficiaries.
+- Edit permitted beneficiary details.
+- Remove beneficiaries.
+- Search beneficiaries.
+- Select a beneficiary during transfer.
+
+Include:
+
+- Recipient display name.
+- Beneficiary type.
+- Masked account information.
+- Bank or provider name, where applicable.
+- Creation date.
+- Verification status.
+
+Implement authorization and validation.
+
+For future external transfers, require appropriate recipient verification and transaction confirmation.
+
+Never claim an external beneficiary has been verified without an actual verification process.
+
+---
+
+# 12. CARDS MANAGEMENT
+
+Create a realistic simulated card management interface.
+
+Include:
+
+- Virtual debit card representation.
+- Masked card number.
+- Cardholder name.
+- Expiry date.
+- Card status.
+- Spending limits.
+- Card activity.
+
+Allow users to:
+
+- Freeze a simulated card.
+- Unfreeze a simulated card.
+- View masked card information.
+- Manage simulated spending limits.
+- View associated transactions.
+
+Never generate real payment card credentials.
+
+Never store CVV values.
+
+Never expose actual card numbers.
+
+If real card issuing or payment processing is required in the future, use an appropriate PCI-compliant provider and tokenized integration.
+
+---
+
+# 13. ANALYTICS AND FINANCIAL INSIGHTS
+
+Create a complete financial analytics module.
+
+This should be one of the most visually polished parts of the application.
+
+Display:
+
+## Spending analytics
+
+- Total spending.
+- Spending by category.
+- Daily spending.
+- Weekly spending.
+- Monthly spending.
+- Yearly spending.
+- Comparison with previous periods.
+
+## Income analytics
+
+- Total income.
+- Income trends.
+- Income categories.
+- Monthly income comparisons.
+
+## Cash flow
+
+- Money received.
+- Money spent.
+- Net cash flow.
+- Balance trends.
+
+## Categories
+
+Include sensible categories such as:
+
+- Food.
+- Transport.
+- Shopping.
+- Housing.
+- Utilities.
+- Entertainment.
+- Healthcare.
+- Education.
+- Transfers.
+- Other.
+
+Allow appropriate transaction categorization.
+
+Use charts that are easy to interpret.
+
+Avoid misleading visualizations.
+
+Use consistent date ranges.
+
+Calculate statistics using actual transaction and ledger records.
+
+Do not count failed or cancelled transactions as completed financial activity.
+
+Clearly distinguish pending activity from completed activity.
+
+Provide helpful empty states for new users.
+
+---
+
+# 14. STATEMENTS AND REPORTS
+
+Implement an account statement module.
+
+Users should be able to:
+
+- Select an account.
+- Choose a date range.
+- View statement information.
+- Review opening balance.
+- Review closing balance.
+- View credits and debits.
+- Review transaction references.
+- Export statements.
+
+Provide professionally formatted PDF statements.
+
+Provide CSV exports where appropriate.
+
+Statement figures must reconcile with the ledger.
+
+Generate statements server-side where appropriate.
+
+Do not allow users to access another user's statement.
+
+Use clear document formatting and appropriate branding.
+
+For simulated accounts, clearly label statements as demonstration records.
+
+---
+
+# 15. NOTIFICATIONS
+
+Create a notification center.
+
+Support notifications for:
+
+- Successful simulated transfers.
+- Failed transactions.
+- Pending transactions.
+- Password changes.
+- New login events.
+- Security settings changes.
+- Account updates.
+
+Implement:
+
+- Read/unread states.
+- Notification timestamps.
+- Notification categories.
+- Notification preferences.
+- Mark as read.
+- Mark all as read.
+
+Build a notification service abstraction.
+
+Email notifications can be integrated later through a real email provider.
+
+Do not pretend an email was sent if no email provider is configured.
+
+---
+
+# 16. USER PROFILE AND SETTINGS
+
+Build a complete profile and settings area.
+
+Include:
+
+- Personal profile.
+- Display name.
+- Email address.
+- Profile image where supported.
+- Language preferences.
+- Currency display preferences.
+- Theme settings.
+- Notification settings.
+- Security settings.
+- Active sessions.
+- Account management.
+
+Provide appropriate user data export functionality.
+
+Provide a secure account deletion workflow where legally and technically appropriate.
+
+Do not delete immutable financial ledger records required for financial integrity or legal retention.
+
+Explain the data retention behavior in the privacy documentation.
+
+---
+
+# 17. ADMINISTRATIVE DASHBOARD
+
+Create a separate administrative environment.
+
+Administrative access must be protected through server-side role-based authorization.
+
+Never make a user an administrator because they changed a frontend variable.
+
+Admin capabilities should include:
+
+- View platform overview.
+- View registered users.
+- Search users.
+- View account statuses.
+- Review transaction records.
+- View transaction statistics.
+- Monitor failed transactions.
+- Review audit logs.
+- Manage permitted user restrictions.
+- View system health information.
+
+Implement roles such as:
+
+- Customer.
+- Support.
+- Administrator.
+
+Use least-privilege authorization.
+
+Support staff must not automatically have access to sensitive financial data beyond their explicitly authorized responsibilities.
+
+Sensitive administrative actions must be recorded in immutable or appropriately protected audit logs.
+
+Do not create an unauthenticated admin route.
+
+Provide a secure development-only seed administrator mechanism.
+
+Never publish default production administrator credentials.
+
+---
+
+# 18. BACKEND AND API ARCHITECTURE
+
+Implement a proper backend.
+
+Organize business logic into dedicated services.
+
+Do not put all business logic inside React components or route handlers.
+
+Separate:
+
+- Authentication.
+- Authorization.
+- User management.
+- Accounts.
+- Transactions.
+- Ledger.
+- Transfers.
+- Beneficiaries.
+- Cards.
+- Analytics.
+- Statements.
+- Notifications.
+- Administration.
+- Audit logging.
+
+Use validated API contracts.
+
+Validate incoming requests using Zod or an equivalent solution.
+
+Implement consistent response formats.
+
+Implement centralized error handling.
+
+Use appropriate HTTP status codes.
+
+Never return stack traces, database errors, secret values, or internal implementation details to the browser.
+
+Do not trust any financial values submitted by the frontend.
+
+The server must independently validate all critical information.
+
+Implement pagination and sensible response limits.
+
+Avoid unnecessary database queries.
+
+Use database indexes where appropriate.
+
+Document API endpoints.
+
+Provide an OpenAPI specification or equivalent API documentation.
+
+---
+
+# 19. DATABASE ARCHITECTURE
+
+Design the database before implementing the application.
+
+Create appropriate relational tables and relationships.
+
+Include models for:
+
+- Users.
+- Authentication accounts.
+- Sessions.
+- User profiles.
+- Roles.
+- Permissions.
+- Bank accounts.
+- Account balances or balance projections.
+- Ledger transactions.
+- Ledger entries.
+- Transfers.
+- Beneficiaries.
+- Cards.
+- Financial transactions.
+- Notifications.
+- Audit logs.
+- User preferences.
+- Verification records.
+- Idempotency keys.
+
+You may adjust this schema based on sound financial engineering principles.
+
+Use appropriate:
+
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Indexes.
+- Check constraints.
+- Database migrations.
+- Timestamps.
+- Referential integrity.
+
+Ensure monetary precision.
+
+Ensure ledger integrity.
+
+Ensure users can only access their own records.
+
+Do not use hardcoded frontend data as the application's permanent data source.
+
+Create realistic synthetic seed data for development and demonstrations.
+
+Clearly separate seed data from production data.
+
+---
+
+# 20. SECURITY — THE HIGHEST PRIORITY
+
+Security must be part of the architecture from the beginning.
+
+Do not treat security as a final styling or configuration step.
+
+Think about how an attacker might attempt to misuse every important feature.
+
+Implement a practical security-first design.
+
+## Authentication security
+
+- Secure password hashing using Argon2id or an appropriately configured alternative.
+- Secure session management.
+- HTTP-only cookies.
+- Secure cookie settings in production.
+- SameSite protection.
+- Session expiration.
+- Session revocation.
+- Login throttling.
+- Password reset token expiration.
+- Secure email verification.
+- MFA architecture.
+- Protection against credential stuffing.
+
+Never store plaintext passwords.
+
+Never store passwords in localStorage.
+
+## Authorization security
+
+Implement server-side authorization on every protected operation.
+
+Use:
+
+- Role-based access control.
+- Resource ownership checks.
+- Least privilege.
+- Secure administrative permissions.
+- Explicit permission checks for sensitive operations.
+
+Protect against insecure direct object references.
+
+A user must never be able to access another user's accounts, transactions, statements, or personal information by changing request parameters.
+
+## API security
+
+Protect against:
+
+- SQL injection.
+- Cross-site scripting.
+- Cross-site request forgery.
+- Broken access control.
+- Brute-force attacks.
+- Replay attacks.
+- Request tampering.
+- Duplicate financial requests.
+- Mass assignment.
+- Excessive data exposure.
+- Insecure file uploads.
+- Denial-of-service patterns.
+
+Use parameterized database access through the ORM.
+
+Validate all inputs on the server.
+
+Use appropriate rate limits.
+
+Apply request size limits.
+
+Configure secure CORS where applicable.
+
+Use CSRF protections appropriate to the authentication architecture.
+
+## Secrets management
+
+THIS REQUIREMENT IS STRICT.
+
+Never expose:
+
+- Database connection strings.
+- Database passwords.
+- JWT secrets.
+- Authentication secrets.
+- Private API keys.
+- Payment provider secrets.
+- Email service credentials.
+- Encryption keys.
+- Administrative credentials.
+
+Never place secrets in frontend environment variables.
+
+Never prefix private environment variables with NEXT_PUBLIC_.
+
+Never commit .env files.
+
+Create an .env.example containing variable names and safe placeholder values only.
+
+Use environment variables or an appropriate secret manager.
+
+Ensure secrets are only accessed by trusted server-side code.
+
+## Financial security
+
+- Use integer minor units.
+- Use double-entry ledger principles.
+- Use atomic transactions.
+- Use idempotency keys.
+- Prevent duplicate transfers.
+- Validate account ownership.
+- Validate transaction limits.
+- Validate available balances.
+- Prevent unauthorized balance modifications.
+- Maintain audit trails.
+- Protect completed ledger records.
+- Use compensating transactions for reversals.
+
+Do not rely on frontend validation for financial security.
+
+## Privacy
+
+Collect the minimum necessary personal information.
+
+Do not log passwords, authentication tokens, full account numbers, or sensitive financial information.
+
+Use masked account details in interface components and logs.
+
+Restrict access to financial information.
+
+Provide a privacy policy explaining the demonstration nature of the application.
+
+Implement secure data export and deletion workflows where appropriate.
+
+## Security headers
+
+Configure suitable:
+
+- Content-Security-Policy.
+- Strict-Transport-Security.
+- X-Content-Type-Options.
+- Referrer-Policy.
+- Permissions-Policy.
+
+Ensure security policies are compatible with the application.
+
+## Security verification
+
+Run dependency vulnerability checks.
+
+Inspect authentication and authorization flows.
+
+Test cross-user access attempts.
+
+Test administrative access restrictions.
+
+Test financial transaction tampering.
+
+Test duplicate transaction submissions.
+
+Do not claim the application is completely secure simply because these measures have been implemented.
+
+Document remaining risks and required production security reviews.
+
+---
+
+# 21. REALISTIC BANKING INTEGRATIONS AND API REQUIREMENTS
+
+I want this application to be designed for real-world financial integration.
+
+However, do not invent integrations or pretend that external services are connected.
+
+Before integrating any external service, identify:
+
+1. Which API is needed.
+2. What functionality it provides.
+3. Whether it is mandatory or optional.
+4. Whether it requires a paid account.
+5. Whether credentials are required.
+6. Which credentials must remain private.
+7. Whether a sandbox environment is available.
+8. How the integration will be tested.
+9. What happens when the service is unavailable.
+
+Potential future integrations include:
+
+- M-Pesa Daraja API for supported mobile money operations.
+- A suitable payment processor.
+- An email delivery provider.
+- An identity verification provider.
+- A bank data or open banking provider where supported.
+- A notification service.
+
+Do not assume these services are already available.
+
+Do not make up API keys.
+
+Do not fabricate endpoints.
+
+Do not pretend to have successfully connected to an external service without actual verification.
+
+Create clean integration adapters and provider interfaces.
+
+For example:
+
+PaymentProvider
+BankingProvider
+IdentityVerificationProvider
+NotificationProvider
+
+Implement simulated providers for local development.
+
+When real credentials become available, real providers should be implementable without rewriting the entire application.
+
+## Important financial boundary
+
+The initial product must be a clearly identified simulated banking application.
+
+It may implement realistic internal account management and simulated transfers, but it must not:
+
+- Claim to be a licensed bank.
+- Claim to hold actual customer deposits.
+- Execute real external transfers without an authorized provider.
+- Collect real payment card details.
+- Pretend simulated KYC is genuine.
+- Present fabricated transaction records as actual bank activity.
+
+Design the architecture so genuine regulated integrations can be added after the appropriate legal, regulatory, security, and provider requirements are satisfied.
+
+---
+
+# 22. STORAGE AND FILE MANAGEMENT
+
+Implement a sensible storage architecture.
+
+Support storage for appropriate user-uploaded content, such as profile images and permitted documents.
+
+Use a storage abstraction that can support a future object storage provider.
+
+Potential providers:
+
+- Supabase Storage.
+- Cloudinary.
+- Amazon S3-compatible storage.
+
+Do not make a paid storage service mandatory for local development.
+
+If storage credentials are unavailable, provide a functioning local development alternative where appropriate.
+
+Implement:
+
+- File type validation.
+- File size limits.
+- Safe filenames.
+- Upload authorization.
+- Private storage for sensitive documents.
+- Signed access URLs where appropriate.
+- Secure deletion.
+- No public exposure of private financial documents.
+
+Never trust file extensions alone.
+
+Do not store uploaded sensitive documents in publicly accessible directories.
+
+For the initial simulated banking product, avoid collecting real identity documents.
+
+---
+
+# 23. PERFORMANCE AND LIGHTWEIGHT ENGINEERING
+
+I want the application to be extremely lightweight and fast.
+
+A beautiful application that takes too long to load is not acceptable.
+
+Optimize from the beginning.
+
+Implement:
+
+- Server-side rendering where appropriate.
+- Appropriate client-side rendering only when needed.
+- Code splitting.
+- Lazy loading.
+- Efficient database queries.
+- Pagination.
+- Caching where safe.
+- Optimized images.
+- Minimal JavaScript.
+- Reusable components.
+- Efficient state management.
+- Optimized charts.
+- Proper loading states.
+- Efficient API requests.
+
+Avoid:
+
+- Unnecessary dependencies.
+- Excessive animations.
+- Huge component files.
+- Duplicate network requests.
+- Unnecessary database queries.
+- Over-fetching.
+- Unnecessary global state.
+- Large unoptimized images.
+- Unnecessary client-side JavaScript.
+
+Financial charts should render smoothly.
+
+Tables should handle larger transaction histories efficiently.
+
+Use appropriate indexes and pagination.
+
+Do not cache private financial data in publicly shared caches.
+
+Ensure user-specific information cannot leak between sessions.
+
+Use appropriate caching policies for sensitive responses.
+
+Test performance using actual profiling tools.
+
+---
+
+# 24. ACCESSIBILITY AND RESPONSIVENESS
+
+Implement accessibility as a core requirement.
+
+Follow WCAG 2.2 AA principles where applicable.
+
+Include:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible forms.
+- Accessible labels.
+- Screen-reader support.
+- Proper contrast.
+- Reduced-motion support.
+- Accessible charts or equivalent data summaries.
+- Meaningful error messages.
+
+Make the platform responsive across:
+
+- Small smartphones.
+- Large smartphones.
+- Tablets.
+- Laptops.
+- Desktop monitors.
+
+Tables should transform appropriately on small screens.
+
+Charts must remain readable.
+
+Dialogs must fit smaller screens.
+
+Financial amounts must not become clipped.
+
+Buttons must have appropriate touch targets.
+
+No horizontal overflow.
+
+No overlapping interface elements.
+
+---
+
+# 25. ERROR HANDLING AND RELIABILITY
+
+Every important feature must have proper error handling.
+
+Handle:
+
+- Database connection failures.
+- Authentication failures.
+- Invalid sessions.
+- Failed transactions.
+- Insufficient balances.
+- Duplicate requests.
+- Network interruptions.
+- Provider timeouts.
+- Invalid uploads.
+- Missing environment variables.
+- Unexpected server errors.
+- Invalid user input.
+
+Create:
+
+- Loading states.
+- Empty states.
+- Error states.
+- Success states.
+- Retry mechanisms where safe.
+- Clear user-facing messages.
+
+Do not display raw technical errors to users.
+
+Do not silently swallow important errors.
+
+Do not report a transfer as successful until the backend confirms the committed transaction.
+
+Do not automatically retry a financial transaction without appropriate idempotency protection.
+
+Use structured logging without exposing sensitive information.
+
+---
+
+# 26. TESTING AND QUALITY ASSURANCE
+
+Testing is mandatory.
+
+Do not assume that code is correct because it looks correct.
+
+Use appropriate testing tools.
+
+Recommended:
+
+- Vitest.
+- React Testing Library.
+- Playwright.
+- Supertest where applicable.
+- Prisma migration validation.
+- ESLint.
+- TypeScript compiler.
+
+Test the actual implementation.
+
+## Unit tests
+
+Test:
+
+- Financial calculations.
+- Currency formatting.
+- Validation.
+- Permission logic.
+- Transaction state transitions.
+- Ledger balancing.
+- Balance calculations.
+- Analytics calculations.
+
+## Integration tests
+
+Test:
+
+- Registration.
+- Login.
+- Logout.
+- Session management.
+- Account creation.
+- Transaction creation.
+- Transfers.
+- Database persistence.
+- Beneficiary management.
+- Statement generation.
+- Notifications.
+- Admin authorization.
+
+## Financial integrity tests
+
+Test:
+
+- Insufficient balance.
+- Negative amounts.
+- Zero amounts.
+- Excessive amounts.
+- Duplicate requests.
+- Concurrent transfers.
+- Cross-currency transfers.
+- Unauthorized transfers.
+- Reversed transactions.
+- Failed transactions.
+- Ledger balance consistency.
+
+## Security tests
+
+Test:
+
+- Unauthorized API requests.
+- Cross-user data access.
+- Privilege escalation.
+- Invalid sessions.
+- Rate limiting.
+- Input tampering.
+- Sensitive data exposure.
+- Secret leakage.
+- Administrative endpoint protection.
+
+## Browser tests
+
+Use Playwright to test real application flows.
+
+Test desktop and mobile viewports.
+
+Test the actual production build.
+
+Fix discovered issues rather than hiding them.
+
+Do not disable important checks to make the build pass.
+
+Do not claim a test passed unless it was executed.
+
+---
+
+# 27. GITHUB AND PROJECT ORGANIZATION
+
+Create a professional repository suitable for public GitHub publication.
+
+Use a clean, sensible architecture.
+
+Suggested organization:
+
+digital-banking/
+  src/
+    app/
+      (auth)/
+      (dashboard)/
+      admin/
+      api/
+
+    components/
+      ui/
+      layout/
+      dashboard/
+      banking/
+      charts/
+      forms/
+
+    features/
+      authentication/
+      accounts/
+      transactions/
+      transfers/
+      beneficiaries/
+      cards/
+      analytics/
+      statements/
+      notifications/
+      administration/
+
+    server/
+      auth/
+      services/
+      repositories/
+      security/
+      integrations/
+      validation/
+
+    lib/
+    hooks/
+    stores/
+    config/
+    types/
+    styles/
+
+  prisma/
+    schema.prisma
+    migrations/
+    seed.ts
+
+  tests/
+    unit/
+    integration/
+    e2e/
+
+  public/
+    images/
+    icons/
+
+  docs/
+    architecture.md
+    database.md
+    api.md
+    security.md
+    deployment.md
+
+  .env.example
+  .gitignore
+  README.md
+  LICENSE
+  package.json
+  tsconfig.json
+
+Improve the structure where necessary.
+
+Do not create unnecessary files.
+
+Do not place everything inside a single component.
+
+Do not create artificial abstractions that make simple functionality unnecessarily complicated.
+
+Separate financial business logic from UI presentation.
+
+Use clear names and consistent conventions.
+
+---
+
+# 28. VS CODE AND LOCAL DEVELOPMENT
+
+The application must work on a normal Windows development machine using VS Code.
+
+Do not assume I am using Linux or Ubuntu.
+
+Provide Windows-friendly instructions.
+
+Include all required installation and setup commands.
+
+I should be able to:
+
+1. Open the project folder in VS Code.
+2. Install dependencies.
+3. Configure the environment.
+4. Start the local database.
+5. Apply database migrations.
+6. Seed demonstration data.
+7. Start the development server.
+8. Open the application in my browser.
+
+Provide the exact commands.
+
+Create appropriate scripts in package.json.
+
+For example:
+
+npm install
+npm run dev
+npm run build
+npm run lint
+npm run typecheck
+npm run test
+npm run test:e2e
+
+Include database commands such as migration and seeding scripts.
+
+Do not include scripts that do not actually work.
+
+Provide a Docker Compose configuration for local PostgreSQL if useful.
+
+Local development must not require production credentials.
+
+Provide safe development defaults.
+
+The application must display a useful and understandable error if required configuration is missing.
+
+---
+
+# 29. VERCEL AND NETLIFY DEPLOYMENT
+
+Prepare the application for straightforward deployment.
+
+Primary deployment target: Vercel.
+
+Secondary deployment target: Netlify.
+
+The deployment architecture must be chosen carefully.
+
+Do not assume that every Next.js backend feature works identically on both providers.
+
+Use framework-supported deployment capabilities.
+
+For Vercel:
+
+- Configure production builds.
+- Configure environment variables.
+- Configure database connectivity.
+- Configure migrations appropriately.
+- Configure server-side functions.
+- Configure security headers.
+- Verify application routes.
+- Verify static assets.
+- Verify production authentication.
+- Verify database persistence.
+
+For Netlify:
+
+- Verify Next.js runtime and adapter compatibility.
+- Configure server-side functions.
+- Configure environment variables.
+- Configure database connectivity.
+- Verify authentication and session behavior.
+- Verify production routes and assets.
+
+If a particular hosting provider cannot support a required feature under the chosen architecture, clearly document the limitation and the smallest necessary adjustment.
+
+Do not claim that both deployment targets have been tested unless they actually have.
+
+Do not expose credentials in deployment configuration files committed to GitHub.
+
+Make deployment as straightforward as possible.
+
+---
+
+# 30. EXTREMELY DETAILED README
+
+Create a professional, comprehensive README.md.
+
+It must explain the project clearly to another developer.
+
+Include:
+
+1. Project title.
+2. Product description.
+3. Screenshots section.
+4. Main features.
+5. Technology stack.
+6. Architecture overview.
+7. Folder structure.
+8. Prerequisites.
+9. Windows installation instructions.
+10. VS Code setup.
+11. Environment configuration.
+12. Database setup.
+13. Database migrations.
+14. Demo data seeding.
+15. Local development.
+16. Testing.
+17. Production build.
+18. Vercel deployment.
+19. Netlify deployment.
+20. API documentation.
+21. Authentication architecture.
+22. Database architecture.
+23. Financial ledger explanation.
+24. Security practices.
+25. External API integration instructions.
+26. Storage configuration.
+27. Troubleshooting.
+28. Known limitations.
+29. Production-readiness requirements.
+30. License.
+
+Include actual commands.
+
+Include a complete .env.example.
+
+Explain every required environment variable.
+
+Do not invent screenshots or claim integrations that have not been implemented.
+
+Include a clear warning that the default demonstration mode does not represent real banking services.
+
+---
+
+# 31. ENVIRONMENT VARIABLES AND SECRETS
+
+Create a complete environment configuration system.
+
+Separate:
+
+- Public frontend configuration.
+- Private server configuration.
+- Database credentials.
+- Authentication secrets.
+- Email provider credentials.
+- Storage credentials.
+- External payment provider credentials.
+
+Never expose private credentials to the browser.
+
+Never commit secrets.
+
+Never place real credentials in source code.
+
+Use placeholder values in .env.example.
+
+Validate required environment variables on the server at startup.
+
+Display clear configuration errors without printing secret values.
+
+Provide a documented process for generating secure secrets.
+
+---
+
+# 32. PRODUCTION READINESS
+
+Do not declare the application production-ready simply because the interface is complete.
+
+Verify:
+
+- Authentication works.
+- Authorization works.
+- Database persists data.
+- Financial ledger is consistent.
+- Transfers work in simulation mode.
+- Duplicate transfers are prevented.
+- User isolation works.
+- Administrative permissions work.
+- Statements reconcile.
+- Analytics are accurate.
+- Error handling works.
+- Secrets are protected.
+- Migrations work.
+- Tests pass.
+- Production build succeeds.
+- Deployment configuration is correct.
+
+Provide a production-readiness checklist.
+
+Explicitly distinguish:
+
+A. Fully implemented application functionality.
+
+B. Functionality working with local simulated services.
+
+C. Functionality requiring external API credentials.
+
+D. Functionality requiring regulated financial providers, legal approvals, or independent security assessment.
+
+Do not misrepresent category B, C, or D as completed real-world banking services.
+
+---
+
+# 33. BUILD EVERYTHING, NOT JUST THE DESIGN
+
+This instruction is extremely important.
+
+I do not want a static Figma-like design.
+
+I do not want a dashboard containing hardcoded balances.
+
+I do not want fake buttons.
+
+I do not want frontend-only transactions.
+
+I do not want an application that looks functional but does nothing.
+
+I want actual software.
+
+Build the frontend.
+
+Build the backend.
+
+Build the database.
+
+Build authentication.
+
+Build the financial ledger.
+
+Build account management.
+
+Build transaction processing.
+
+Build transfers.
+
+Build analytics.
+
+Build administration.
+
+Build storage architecture.
+
+Build API integration adapters.
+
+Build tests.
+
+Build deployment configuration.
+
+Build documentation.
+
+Where external services cannot be accessed, implement a functional local equivalent and prepare the integration architecture.
+
+The application must be usable immediately in local development.
+
+---
+
+# 34. WORKING INSTRUCTIONS — AUTONOMOUS COMPLETE BUILD
+
+Unlike a tutorial, I want you to take responsibility for completing the project.
+
+Do not stop after explaining what you intend to build.
+
+Do not stop after producing a roadmap.
+
+Do not stop after designing the dashboard.
+
+Do not ask me to approve every individual implementation decision.
+
+Make the best engineering decisions independently.
+
+Inspect the existing project before modifying it.
+
+If no project exists, initialize it properly.
+
+If a project already exists, preserve useful working functionality.
+
+Build the complete application in a coherent implementation process.
+
+Take as much time as necessary.
+
+When you encounter a technical problem:
+
+1. Investigate the actual cause.
+2. Choose a reliable solution.
+3. Implement the correction.
+4. Run the relevant tests.
+5. Verify that the correction works.
+6. Continue without introducing unnecessary changes elsewhere.
+
+Do not remove functionality just to make compilation easier.
+
+Do not disable TypeScript strictness.
+
+Do not suppress errors unnecessarily.
+
+Do not use fake API responses to conceal missing functionality.
+
+Do not invent API endpoints.
+
+Do not leave incomplete code disguised as completed functionality.
+
+Do not leave TODO comments for essential application functionality.
+
+If an external integration is genuinely blocked by missing credentials, clearly identify it, build the integration interface and simulation alternative, and continue implementing everything else.
+
+Maintain a checklist of implemented and unimplemented requirements.
+
+At the end, provide a concise but complete implementation report.
+
+---
+
+# 35. FINAL ACCEPTANCE CRITERIA
+
+The application will only be considered complete when all the following have been addressed:
+
+[ ] Original banking brand and identity.
+
+[ ] Premium responsive interface.
+
+[ ] Working dashboard.
+
+[ ] Working registration.
+
+[ ] Working login and logout.
+
+[ ] Secure session management.
+
+[ ] Database integration.
+
+[ ] Persistent user records.
+
+[ ] Account management.
+
+[ ] Financial ledger.
+
+[ ] Transaction management.
+
+[ ] Internal simulated transfers.
+
+[ ] Beneficiary management.
+
+[ ] Simulated card management.
+
+[ ] Spending analytics.
+
+[ ] Income analytics.
+
+[ ] Financial statements.
+
+[ ] PDF and CSV exports.
+
+[ ] Notifications.
+
+[ ] User settings.
+
+[ ] Administrative dashboard.
+
+[ ] Server-side authorization.
+
+[ ] Security protections.
+
+[ ] Storage architecture.
+
+[ ] API integration adapters.
+
+[ ] Comprehensive validation.
+
+[ ] Error handling.
+
+[ ] Automated tests.
+
+[ ] Responsive mobile experience.
+
+[ ] Accessibility.
+
+[ ] Performance optimization.
+
+[ ] GitHub-ready repository.
+
+[ ] Windows and VS Code setup.
+
+[ ] Detailed README.
+
+[ ] .env.example.
+
+[ ] Vercel deployment preparation.
+
+[ ] Netlify deployment preparation.
+
+[ ] Successful production build.
+
+[ ] Documented remaining external dependencies.
+
+Do not mark an item complete without verifying it.
+
+---
+
+# 36. FINAL EXPECTATION
+
+I want you to approach this project with extraordinary attention to detail.
+
+Take the time to make the best decisions.
+
+Think about the database before implementing financial operations.
+
+Think about security before implementing authentication.
+
+Think about performance before adding unnecessary dependencies.
+
+Think about the user experience before designing components.
+
+Think about deployment before choosing infrastructure.
+
+Think about future extensibility without unnecessarily overengineering the initial version.
+
+Write clean, pure, professional code.
+
+Make the application as lightweight as reasonably possible without sacrificing functionality.
+
+Make the interface exceptionally polished without clutter.
+
+Make the backend reliable.
+
+Make financial calculations accurate.
+
+Make security a fundamental part of the system.
+
+Make the project understandable to another developer.
+
+Make local development straightforward.
+
+Make GitHub publication straightforward.
+
+Make deployment straightforward.
+
+Do not claim perfection or zero errors without verification. Instead, work systematically to eliminate errors, run checks, fix failures, and report anything that remains.
+
+I want a complete digital banking software project that I can proudly publish on GitHub and demonstrate to professional clients and employers.
+
+The final product should look, feel, and function like a serious, professionally engineered fintech application.
+
+**BEGIN BUILDING THE COMPLETE APPLICATION NOW.**
+
+First inspect the available development environment and existing files, establish the best architecture, and then implement the entire project. Do not stop at a proposal or a design preview.
+
+Use your best professional judgment throughout the entire process.

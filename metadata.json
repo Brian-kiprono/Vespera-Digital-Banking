@@ -1,0 +1,6 @@
+{
+  "name": "Vespera Digital Banking",
+  "description": "Full-stack digital banking simulation platform featuring a double-entry financial ledger, multi-account management, atomic internal transfers, virtual cards, spending analytics, PDF/CSV statements, and role-based administrative controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

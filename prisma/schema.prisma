@@ -1,0 +1,237 @@
+// PostgreSQL reference schema for cloud deployments (Neon, Supabase, Docker PostgreSQL).
+// Matches the relational model enforced by src/server/db/migrate.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  SUPPORT
+  ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  RESTRICTED
+  SUSPENDED
+  DELETED
+}
+
+enum AccountType {
+  CURRENT
+  SAVINGS
+  WALLET
+  SYSTEM_CLEARING
+}
+
+enum AccountStatus {
+  ACTIVE
+  FROZEN
+  CLOSED
+}
+
+enum Currency {
+  USD
+  EUR
+  GBP
+  KES
+}
+
+enum LedgerTxType {
+  DEPOSIT_SIM
+  WITHDRAWAL_SIM
+  INTERNAL_TRANSFER
+  PAYMENT_SIM
+  REFUND
+  REVERSAL
+}
+
+enum LedgerTxStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+  CANCELLED
+  REVERSED
+}
+
+enum LedgerEntryType {
+  DEBIT
+  CREDIT
+}
+
+model User {
+  id                  String   @id @default(uuid())
+  email               String   @unique
+  fullName            String   @map("full_name")
+  passwordHash        String   @map("password_hash")
+  role                UserRole @default(CUSTOMER)
+  status              UserStatus @default(ACTIVE)
+  emailVerified       Boolean  @default(false) @map("email_verified")
+  mfaEnabled          Boolean  @default(false) @map("mfa_enabled")
+  mfaSecret           String?  @map("mfa_secret")
+  failedLoginAttempts Int      @default(0) @map("failed_login_attempts")
+  lockedUntil         DateTime? @map("locked_until")
+  kycStatus           String   @default("SIMULATED_UNVERIFIED") @map("kyc_status")
+  avatarPath          String?  @map("avatar_path")
+  preferredCurrency   Currency @default(USD) @map("preferred_currency")
+  preferredLanguage   String   @default("en") @map("preferred_language")
+  preferredTheme      String   @default("system") @map("preferred_theme")
+  createdAt           DateTime @default(now()) @map("created_at")
+  updatedAt           DateTime @updatedAt @map("updated_at")
+
+  sessions            Session[]
+  accounts            BankAccount[]
+  transactions        LedgerTransaction[]
+  beneficiaries       Beneficiary[]
+  cards               Card[]
+  notifications       Notification[]
+
+  @@map("users")
+}
+
+model Session {
+  id             String    @id @default(uuid())
+  userId         String    @map("user_id")
+  tokenHash      String    @unique @map("token_hash")
+  deviceLabel    String    @map("device_label")
+  ipAddress      String    @map("ip_address")
+  rememberDevice Boolean   @default(false) @map("remember_device")
+  expiresAt      DateTime  @map("expires_at")
+  revokedAt      DateTime? @map("revoked_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  lastActiveAt   DateTime  @default(now()) @map("last_active_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+model BankAccount {
+  id                    String        @id @default(uuid())
+  userId                String        @map("user_id")
+  displayName           String        @map("display_name")
+  accountType           AccountType   @map("account_type")
+  currency              Currency
+  maskedNumber          String        @map("masked_number")
+  accountCode           String        @unique @map("account_code")
+  currentBalanceMinor   Int           @default(0) @map("current_balance_minor")
+  availableBalanceMinor Int           @default(0) @map("available_balance_minor")
+  status                AccountStatus @default(ACTIVE)
+  isSystem              Boolean       @default(false) @map("is_system")
+  createdAt             DateTime      @default(now()) @map("created_at")
+  updatedAt             DateTime      @updatedAt @map("updated_at")
+
+  user                  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ledgerEntries         LedgerEntry[]
+  cards                 Card[]
+
+  @@index([userId])
+  @@map("bank_accounts")
+}
+
+model LedgerTransaction {
+  id                    String         @id @default(uuid())
+  reference             String         @unique
+  userId                String         @map("user_id")
+  primaryAccountId      String         @map("primary_account_id")
+  counterpartyAccountId String?        @map("counterparty_account_id")
+  txType                LedgerTxType   @map("tx_type")
+  amountMinor           Int            @map("amount_minor")
+  currency              Currency
+  description           String
+  category              String
+  status                LedgerTxStatus
+  relatedTxId           String?        @map("related_tx_id")
+  idempotencyKey        String?        @map("idempotency_key")
+  metadataJson          String?        @map("metadata_json")
+  createdAt             DateTime       @default(now()) @map("created_at")
+  processedAt           DateTime?      @map("processed_at")
+
+  user                  User           @relation(fields: [userId], references: [id])
+  entries               LedgerEntry[]
+
+  @@index([userId, createdAt])
+  @@map("ledger_transactions")
+}
+
+model LedgerEntry {
+  id                String          @id @default(uuid())
+  ledgerTxId        String          @map("ledger_tx_id")
+  accountId         String          @map("account_id")
+  entryType         LedgerEntryType @map("entry_type")
+  amountMinor       Int             @map("amount_minor")
+  currency          Currency
+  balanceAfterMinor Int             @map("balance_after_minor")
+  createdAt         DateTime        @default(now()) @map("created_at")
+
+  transaction       LedgerTransaction @relation(fields: [ledgerTxId], references: [id])
+  account           BankAccount       @relation(fields: [accountId], references: [id])
+
+  @@index([ledgerTxId])
+  @@index([accountId, createdAt])
+  @@map("ledger_entries")
+}
+
+model Beneficiary {
+  id                 String   @id @default(uuid())
+  userId             String   @map("user_id")
+  displayName        String   @map("display_name")
+  beneficiaryType    String   @map("beneficiary_type")
+  targetAccountId    String?  @map("target_account_id")
+  maskedAccount      String   @map("masked_account")
+  providerName       String   @map("provider_name")
+  currency           Currency
+  verificationStatus String   @default("UNVERIFIED") @map("verification_status")
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("beneficiaries")
+}
+
+model Card {
+  id                String   @id @default(uuid())
+  userId            String   @map("user_id")
+  accountId         String   @map("account_id")
+  cardLabel         String   @map("card_label")
+  cardholderName    String   @map("cardholder_name")
+  maskedPan         String   @map("masked_pan")
+  last4             String
+  expiryMonth       Int      @map("expiry_month")
+  expiryYear        Int      @map("expiry_year")
+  brand             String   @default("Vespera Virtual Debit")
+  status            String   @default("ACTIVE")
+  dailyLimitMinor   Int      @map("daily_limit_minor")
+  monthlyLimitMinor Int      @map("monthly_limit_minor")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  user    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account BankAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@map("cards")
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  userId    String   @map("user_id")
+  category  String
+  title     String
+  message   String
+  isRead    Boolean  @default(false) @map("is_read")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, isRead, createdAt])
+  @@map("notifications")
+}
